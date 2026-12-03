@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+/* ================= CINEMATIC RED TV-GLITCH PRELOADER ================= */
+body.is-loading {
+    overflow: hidden;
+    height: 100vh;
+}
+
+.site-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background-color: #0b0b0b;
+    color: #f5f1ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    opacity: 1;
+    transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: opacity;
+}
+
+/* ពេលគ្រប់ 100% ឲ្យរលាយចេញ (Fade Out) */
+.site-preloader.is-done {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* គ្រាប់ Static Noise ស្រាលៗពេញផ្ទៃខ្មៅ */
+.site-preloader::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+    background-size: 3px 3px;
+    animation: tv-bg-static 0.18s steps(2) infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes tv-bg-static {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(-2px, 2px); }
+    100% { transform: translate(2px, -1px); }
+}
+
+/* --- របារព័ត៌មាន ៣ ជួរឈរនៅជ្រុងលើ-ឆ្វេង --- */
+.pl-top-left-grid {
+    position: absolute;
+    top: 28px;
+    left: 2.8%;
+    z-index: 10;
+    display: flex;
+    gap: 36px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.75;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.pl-col-red {
+    color: #e63926;
+}
+
+.pl-col-white {
+    color: #f5f1ec;
+}
+
+/* --- ជ្រុងលើ-ស្តាំ --- */
+.pl-top-right {
+    position: absolute;
+    top: 28px;
+    right: 2.8%;
+    z-index: 10;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.75;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #f5f1ec;
+    text-align: right;
+}
+
+/* --- រូប Portrait ពន្លឺក្រហម + ចលនាទូរទស្សន៍ដាច់ប៉ុស្តិ៍ --- */
+.pl-center-stage {
+    position: relative;
+    z-index: 5;
+    width: clamp(275px, 29vw, 380px);
+    aspect-ratio: 1 / 1;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pl-portrait-wrap {
+    position: relative;
+    width: 88%;
+    height: 95%;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse 68% 74% at 52% 48%, #000000 42%, transparent 94%);
+    mask-image: radial-gradient(ellipse 68% 74% at 52% 48%, #000000 42%, transparent 94%);
+    will-change: transform, filter, opacity;
+}
+
+.pl-portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    filter: grayscale(100%) contrast(1.7) brightness(0.9);
+    display: block;
+}
+
+/* ស្រទាប់រូបភាពកាត់ចំណិតសម្រាប់ឆក់ឆ្វេង-ស្តាំ (Glitch Slices) */
+.pl-glitch-slice {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    filter: grayscale(100%) contrast(2.1) brightness(1.15);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, clip-path, opacity;
+}
+
+/* ពណ៌ក្រហមដិតចំផ្នែកភ្លឺនៃផ្ទៃមុខ */
+.pl-red-tint {
+    position: absolute;
+    inset: 0;
+    background-color: #e63926;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ស្រមោលងងឹតចំហៀងម្ខាង */
+.pl-shadow-mask {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(8, 8, 8, 0.94) 18%, rgba(8, 8, 8, 0.12) 52%, rgba(8, 8, 8, 0.85) 94%),
+        linear-gradient(180deg, rgba(11, 11, 11, 0.75) 0%, transparent 25%, transparent 78%, rgba(11, 11, 11, 0.95) 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* ឆ្នូតអេក្រង់ទូរទស្សន៍ (CRT Scanlines) */
+.pl-scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.52) 3px,
+        rgba(0, 0, 0, 0.52) 4px
+    );
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* ឆ្នូតភ្លើងរត់កាត់អេក្រង់ពេលបាត់សេវា (TV Tracking Bar) */
+.pl-tracking-bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(230, 57, 38, 0.45) 30%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(230, 57, 38, 0.45) 70%,
+        transparent 100%
+    );
+    mix-blend-mode: screen;
+    opacity: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* ក្រឡាការ៉េខ្មៅ 5x5 លោតបិទបើកឆក់ៗ */
+.pl-tile-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    z-index: 6;
+    pointer-events: none;
+}
+
+.pl-tile {
+    background-color: #070707;
+    opacity: 1;
+}
+
+.pl-tile.revealed {
+    opacity: 0;
+}
+
+/* --- ជ្រុងក្រោម-ឆ្វេង --- */
+.pl-bottom-left {
+    position: absolute;
+    bottom: 28px;
+    left: 2.8%;
+    z-index: 10;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.75;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #f5f1ec;
+}
+
+/* --- បន្ទាត់ Progress Bar ស្តើងនៅចំកណ្តាលខាងក្រោម --- */
+.pl-progress-track {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(160px, 22vw, 300px);
+    height: 1.5px;
+    background-color: rgba(255, 255, 255, 0.18);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.pl-progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #f5f1ec;
+}
+
+/* --- ពាក្យ LOADING + លេខរាប់ធំពណ៌ក្រហមនៅជ្រុងក្រោម-ស្តាំ --- */
+.pl-counter-wrap {
+    position: absolute;
+    bottom: 22px;
+    right: 2.8%;
+    z-index: 10;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    pointer-events: none;
+}
+
+.pl-loading-word {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+    letter-spacing: 1px;
+    color: #f5f1ec;
+    text-transform: uppercase;
+}
+
+.pl-counter {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(5.2rem, 13.5vw, 11.8rem);
+    line-height: 0.80;
+    letter-spacing: -2px;
+    color: #e63926;
+}
+
+@media (max-width: 900px) {
+    .pl-top-left-grid { gap: 16px; font-size: 0.62rem; top: 20px; }
+    .pl-col-hide-mobile { display: none; }
+    .pl-top-right { font-size: 0.62rem; top: 20px; }
+    .pl-bottom-left { font-size: 0.62rem; bottom: 24px; }
+    .pl-progress-track { bottom: 14px; width: 42vw; }
+    .pl-center-stage { width: 68vw; }
+    .pl-loading-word { display: none; }
+}

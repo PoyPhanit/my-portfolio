@@ -8,9 +8,57 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/filmstrip.css">
+    <link rel="stylesheet" href="css/testimonials.css">
+    <link rel="stylesheet" href="css/preloader.css">
 </head>
-<body id="top">
+<body id="top" class="is-loading">
 
+    <!-- ផ្ទាំង LOADING បើកឆាកដំបូង (ស្ទីលដូចរូបគំរូ) -->
+    <div class="site-preloader" id="site-preloader">
+        <div class="pl-top-left-grid">
+            <div class="pl-col-red">
+                <div>YEAR:</div>
+                <div>DESK OF</div>
+            </div>
+            <div class="pl-col-white">
+                <div>2024 — 2026</div>
+                <div>POY PHANIT</div>
+            </div>
+            <div class="pl-col-red pl-col-hide-mobile">
+                <div>GRAPHIC DESIGN<br>PHOTOGRAPHY</div>
+                <div>CRAFTING BOLD<br>VISUAL STORIES.</div>
+            </div>
+        </div>
+
+        <div class="pl-top-right">
+            <div>VISUALS</div>
+            <div>STORYTELLING</div>
+        </div>
+
+        <div class="pl-center-stage">
+            <div class="pl-portrait-wrap">
+                <img class="pl-portrait-img" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900&auto=format&fit=crop" alt="Poy Phanit">
+                <div class="pl-red-tint"></div>
+                <div class="pl-shadow-mask"></div>
+            </div>
+            <div class="pl-tile-grid" id="pl-tile-grid"></div>
+        </div>
+
+        <div class="pl-bottom-left">
+            <div>CREATIVE</div>
+            <div>PORTFOLIO</div>
+        </div>
+
+        <div class="pl-progress-track">
+            <div class="pl-progress-fill" id="pl-progress-fill"></div>
+        </div>
+
+        <div class="pl-counter-wrap">
+            <span class="pl-loading-word">LOADING</span>
+            <span class="pl-counter" id="pl-counter">0</span>
+        </div>
+    </div>
     <!-- របារ Menu ខាងលើ -->
     <nav class="navbar">
         <a href="#top" class="logo">POY PHANIT<span class="red-dot">.</span></a>
@@ -105,32 +153,45 @@
         </div>
     </section>
 
-    <!-- ផ្នែកទី ៣៖ SELECTED WORK (3D CAROUSEL) -->
+    <!-- ផ្នែកទី ៣៖ SELECTED WORK (3D GLOBE ដូចក្នុង VIDEO_1.MP4) -->
     <section id="work" class="work-section">
-        <div class="work-top-bar">
-            <div class="section-label">
-                <span class="red-bullet">•</span> (02) VISUAL PORTFOLIO
-            </div>
-            <div class="work-count">06 PROJECTS — 2024 / 2026</div>
-        </div>
-
         <div class="carousel-viewport" id="carousel-viewport">
+            <!-- អក្សរ SELECTED WORK នៅកណ្តាលមុន ហើយញែកទៅឆ្វេង-ស្តាំពេល Scroll -->
             <div class="split-title-layer">
                 <span class="split-word word-left" id="word-selected">SELECTED</span>
                 <span class="split-word word-right" id="word-work">WORK</span>
             </div>
+    
 
-            <div class="carousel-stage">
-                <div class="carousel-tilt">
-                    <div class="carousel-ring" id="carousel-ring"></div>
+            <!-- ស្វ៊ែរ 3D តូចល្មម ស្រឡះស្អាត ហោះឡើងពីក្រោម និងហោះឡើងលើពេល Scroll -->
+            <div class="globe-fly-wrapper" id="globe-wrapper">
+                <div class="carousel-stage">
+                    <div class="carousel-tilt" id="carousel-tilt">
+                        <div class="carousel-globe" id="carousel-globe"></div>
+                    </div>
                 </div>
             </div>
 
             <div class="drag-hint">( DRAG TO SPIN · CLICK A CARD TO OPEN )</div>
         </div>
     </section>
+    <!-- ផ្នែកទី ៣.៥៖ 3D DIAGONAL FILMSTRIP GALLERY (ផ្ទៃខ្មៅពេញអេក្រង់) -->
+<section id="archive-filmstrip" class="filmstrip-section">
+    <div class="vf-scale vf-left" id="vf-left"></div>
+    <div class="vf-scale vf-right" id="vf-right"></div>
 
-    <!-- ផ្នែកទី ៤៖ SERVICES & EXPERTISE (ដូចនាទី 0:48 ក្នុងវីដេអូ) -->
+    <div class="filmstrip-intro" id="filmstrip-intro">
+        <div class="filmstrip-intro-inner" id="filmstrip-intro-inner">
+            <span class="filmstrip-eyebrow"><span class="red-bullet">●</span> VISUAL ARCHIVE</span>
+            <h2 class="filmstrip-intro-title">BEYOND THE FRAME</h2>
+            <p class="filmstrip-intro-sub">SCROLL TO EXPLORE THE REEL</p>
+        </div>
+    </div>
+
+    <div class="filmstrip-stage" id="filmstrip-stage"></div>
+    <div class="filmstrip-hint">SCROLL TO GLIDE • CLICK ANY FRAME TO INSPECT</div>
+</section>
+    <!-- ផ្នែកទី ៤៖ SERVICES & EXPERTISE -->
     <section id="services" class="services-section">
         <div class="services-header">
             <div class="section-label light-label">
@@ -181,8 +242,22 @@
             </div>
         </div>
     </section>
+ <!-- ផ្នែកទី ៥៖ WORDS WORTH QUOTING (GLASSY BLACK STACK) -->
+<section id="testimonials" class="testimonials-section">
+    <div class="testimonials-top-label">
+        <span class="red-bullet">•</span> [ 06 ] TESTIMONIALS
+    </div>
 
-    <!-- ផ្នែកទី ៥៖ CONTACT & EDITORIAL FOOTER (នាទី 0:50) -->
+    <div class="testimonials-bg-title" aria-hidden="true">
+        <span>WORDS</span>
+        <span>WORTH</span>
+        <span>QUOTING</span>
+    </div>
+
+    <div class="testimonials-stack-stage" id="testimonials-stage"></div>
+</section>
+
+    <!-- ផ្នែកទី ៥៖ CONTACT & EDITORIAL FOOTER -->
     <footer id="contact" class="contact-footer">
         <div class="footer-top">
             <div class="section-label">
@@ -228,7 +303,7 @@
         </div>
     </footer>
 
-    <!-- ផ្ទាំង POPUP MODAL ពេលចុចលើកាតស្នាដៃ -->
+    <!-- ផ្ទាំង POPUP MODAL ពេលចុចលើកាតស្នាដៃ (ដូចក្នុង video_1.mp4 នាទី 0:18) -->
     <div class="modal-backdrop" id="project-modal">
         <div class="modal-box" id="modal-box">
             <div class="modal-image-side">
@@ -249,7 +324,10 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="js/script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/filmstrip.js"></script>
+<script src="js/testimonials.js"></script>
+<script src="js/preloader.js"></script>
 </body>
 </html>

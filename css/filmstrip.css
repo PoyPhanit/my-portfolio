@@ -1,0 +1,166 @@
+/* ================= 3D DIAGONAL FILMSTRIP GALLERY ================= */
+.filmstrip-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 680px;
+    background-color: #000000;
+    color: #ffffff;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* --- បន្ទាត់ក្រិតកាមេរ៉ាសងខាង (Viewfinder Scale Ticks) --- */
+.vf-scale {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+}
+
+.vf-left {
+    left: 26px;
+    align-items: flex-start;
+}
+
+.vf-right {
+    right: 26px;
+    align-items: flex-end;
+}
+
+.vf-tick {
+    width: 10px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+.vf-tick.major {
+    width: 18px;
+    background-color: rgba(255, 255, 255, 0.65);
+}
+
+.vf-tick.center-red {
+    width: 26px;
+    height: 2px;
+    background-color: var(--accent-red, #e63926);
+    box-shadow: 0 0 10px rgba(230, 57, 38, 0.85);
+}
+
+/* --- ចំណងជើងបើកឆាកពេលផ្ទៃខ្មៅពេញអេក្រង់ --- */
+.filmstrip-intro {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 24px;
+    pointer-events: none;
+    z-index: 8;
+    will-change: transform;
+}
+
+.filmstrip-intro-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, opacity;
+}
+
+.filmstrip-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #999999;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+}
+
+.filmstrip-intro-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3rem, 7.5vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.filmstrip-intro-sub {
+    margin-top: 18px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: #666666;
+}
+
+/* --- ឆាក 3D សម្រាប់ខ្សែបូរូបភាពកោងបញ្ឆិត --- */
+.filmstrip-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1400px;
+    transform-style: preserve-3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.filmstrip-card {
+    position: absolute;
+    width: 310px;
+    height: 215px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #121212;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    will-change: transform, opacity, filter;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.filmstrip-card.portrait-card {
+    width: 245px;
+    height: 315px;
+}
+
+.filmstrip-card:hover {
+    border-color: var(--accent-red, #e63926);
+    box-shadow: 0 26px 60px rgba(230, 57, 38, 0.35);
+}
+
+.filmstrip-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.filmstrip-hint {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: #666666;
+    z-index: 15;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .vf-left { left: 10px; }
+    .vf-right { right: 10px; }
+    .filmstrip-card { width: 220px; height: 155px; border-radius: 12px; }
+    .filmstrip-card.portrait-card { width: 175px; height: 225px; }
+}
