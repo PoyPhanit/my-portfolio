@@ -1,0 +1,71 @@
+/* ================= FOOTER EDITORIAL SPLIT & HALFTONE STAGE ================= */
+.contact-footer .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+}
+
+.footer-left-col {
+    flex: 1 1 54%;
+    min-width: 0;
+}
+
+.footer-right-col {
+    flex: 0 0 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+#ts-webgl-stage {
+    width: 480px;
+    height: 520px;
+    position: relative;
+    z-index: 5;
+    cursor: pointer;
+}
+
+.portrait-hud-tag {
+    margin-top: -8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 1.6px;
+    color: #8c8881;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.portrait-hud-tag span {
+    color: var(--accent-red, #e63926);
+}
+
+@media (max-width: 1100px) {
+    .footer-right-col {
+        flex: 0 0 380px;
+    }
+
+    #ts-webgl-stage {
+        width: 380px;
+        height: 410px;
+    }
+}
+
+@media (max-width: 900px) {
+    .contact-footer .footer-top {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .footer-right-col {
+        flex: none;
+        width: 100%;
+    }
+
+    #ts-webgl-stage {
+        width: 320px;
+        height: 350px;
+    }
+}

@@ -1,0 +1,184 @@
+/* ================= (02) FEATURED IN — DARK SHOWCASE & IMAGE DOCK ================= */
+.featured-section {
+    position: relative;
+    width: 100%;
+    background-color: var(--bg-black, #0a0a0a);
+    color: var(--text-white, #f5f1ec);
+    padding: 110px 4% 0;
+    overflow: hidden;
+}
+
+.featured-header {
+    margin-bottom: 36px;
+}
+
+.featured-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #999999;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.featured-big-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3.4rem, 7.8vw, 7.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    color: #f5f1ec;
+}
+
+/* --- ឆាកបង្ហាញរូបធំ និងរួមចូលជ្រុងក្រោម-ស្តាំ --- */
+.featured-pin-stage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* ផ្នែកខាងឆ្វេង៖ អត្ថបទ និងតារាងស្ថាប័ន 2x3 */
+.featured-left-content {
+    position: relative;
+    z-index: 4;
+    width: 52%;
+    max-width: 620px;
+    opacity: 0;
+    transform: translateY(28px);
+    will-change: transform, opacity;
+}
+
+.featured-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1.6px;
+    color: #8c8881;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+}
+
+.featured-desc {
+    font-size: clamp(1.12rem, 1.65vw, 1.42rem);
+    line-height: 1.55;
+    color: #f5f1ec;
+    font-weight: 400;
+    margin-bottom: 46px;
+}
+
+/* តារាងឈ្មោះស្ថាប័ន និងកម្មវិធី ២ ជួរដេក x ៣ ជួរឈរ */
+.featured-logos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 34px;
+    align-items: center;
+}
+
+.featured-logo-item {
+    color: rgba(245, 241, 236, 0.88);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: color 0.25s ease;
+    will-change: transform, opacity;
+}
+
+.featured-logo-item:hover {
+    color: var(--accent-red, #e63926);
+}
+
+.logo-serif-italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.32rem;
+}
+
+.logo-sans-tracked {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+}
+
+.logo-serif-clean {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 1.3rem;
+}
+
+.logo-condensed-bold {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.logo-mono-caps {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.86rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* រូបភាពធំដែលរួមតូចបណ្តើរៗពេលអូសជិតដល់បាតផ្នែក */
+.featured-media-box {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 76vh;
+    max-height: 640px;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 6;
+    background-color: #161616;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    will-change: width, height, top;
+}
+
+.featured-media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .featured-section {
+        padding: 80px 5% 60px;
+    }
+    .featured-pin-stage {
+        height: auto;
+        min-height: auto;
+        flex-direction: column-reverse;
+        gap: 32px;
+    }
+    .featured-media-box {
+        position: relative;
+        top: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        height: 280px !important;
+    }
+    .featured-left-content {
+        width: 100%;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .featured-logos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .featured-logo-item {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

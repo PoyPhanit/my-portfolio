@@ -1,0 +1,27 @@
+/* ================= CURTAINS.JS WEBGL CANVAS & PLANES ================= */
+#curtains-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.curtains-plane {
+    position: relative;
+}
+
+/* លាក់រូបភាព HTML ដើមលុះត្រាតែ WebGL Texture ផ្ទុករួចរាល់ ១០០% */
+.curtains-plane.is-webgl-ready img {
+    opacity: 0 !important;
+}
+
+@media (max-width: 900px) {
+    #curtains-canvas {
+        display: none;
+    }
+    .curtains-plane.is-webgl-ready img {
+        opacity: 1 !important;
+    }
+}
