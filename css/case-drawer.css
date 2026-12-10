@@ -1,0 +1,381 @@
+/* ================= GLASSY BLACK CASE STUDY DRAWER ================= */
+.case-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9400;
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease;
+}
+
+.case-drawer-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.case-drawer-panel {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    bottom: 14px;
+    width: min(880px, calc(100vw - 28px));
+    background: linear-gradient(
+        165deg,
+        rgba(20, 20, 22, 0.88) 0%,
+        rgba(10, 10, 11, 0.94) 100%
+    );
+    backdrop-filter: blur(32px) saturate(165%);
+    -webkit-backdrop-filter: blur(32px) saturate(165%);
+    border: 1px solid rgba(245, 241, 236, 0.14);
+    box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    z-index: 9500;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translate3d(calc(100% + 32px), 0, 0);
+    transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+    color: var(--text-cream, #f5f1ec);
+}
+
+.case-drawer-panel.is-open {
+    transform: translate3d(0, 0, 0);
+}
+
+/* របារក្បាលខាងលើ (Sticky Glass Header) */
+.case-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    border-bottom: 1px solid rgba(245, 241, 236, 0.09);
+    background: rgba(12, 12, 13, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    flex-shrink: 0;
+}
+
+.case-drawer-index {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: #9b968e;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.case-drawer-index .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-red, #e63926);
+    box-shadow: 0 0 10px rgba(230, 57, 38, 0.8);
+}
+
+.case-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 241, 236, 0.18);
+    background: rgba(245, 241, 236, 0.05);
+    color: #f5f1ec;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.case-drawer-close:hover {
+    background: var(--accent-red, #e63926);
+    border-color: var(--accent-red, #e63926);
+    color: #ffffff;
+}
+
+/* ផ្ទៃអូសមើលខ្លឹមសារខាងក្នុង */
+.case-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 36px 40px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(230, 57, 38, 0.5) transparent;
+}
+
+.case-drawer-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.case-drawer-body::-webkit-scrollbar-thumb {
+    background: rgba(230, 57, 38, 0.55);
+    border-radius: 999px;
+}
+
+/* ចំណងជើង និងប្រភេទស្នាដៃ */
+.case-category-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(230, 57, 38, 0.45);
+    background: rgba(230, 57, 38, 0.12);
+    color: #ff6b5b;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.case-title {
+    font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #f5f1ec;
+    margin: 0 0 14px;
+}
+
+.case-subtitle {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: #b5b0a8;
+    max-width: 64ch;
+    margin: 0 0 26px;
+}
+
+/* រូបភាពធំប្រចាំស្នាដៃ */
+.case-hero-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(245, 241, 236, 0.12);
+    background: #0d0d0f;
+    margin-bottom: 28px;
+}
+
+.case-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.case-hero-media:hover img {
+    transform: scale(1.03);
+}
+
+/* តារាងព័ត៌មានបច្ចេកទេស ៤ ជួរ */
+.case-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(245, 241, 236, 0.08);
+    margin-bottom: 30px;
+}
+
+.case-meta-item label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 1.5px;
+    color: #827d75;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.case-meta-item span {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #f5f1ec;
+}
+
+/* ខ្លឹមសារ Challenge & Craft */
+.case-story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.case-story-card {
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(245, 241, 236, 0.07);
+}
+
+.case-story-card h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1.6px;
+    color: var(--accent-red, #e63926);
+    text-transform: uppercase;
+    margin: 0 0 10px;
+}
+
+.case-story-card p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #cbc6be;
+    margin: 0;
+}
+
+/* ក្ដារពណ៌ និងកម្មវិធីដែលប្រើ */
+.case-specs-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(245, 241, 236, 0.08);
+    margin-bottom: 32px;
+}
+
+.case-tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.case-tool-tag {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(245, 241, 236, 0.06);
+    border: 1px solid rgba(245, 241, 236, 0.1);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: #e5e0d8;
+}
+
+.case-palette-list {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.case-swatch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px 5px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 241, 236, 0.14);
+    background: rgba(10, 10, 10, 0.6);
+    color: #f5f1ec;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.66rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.case-swatch-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-red, #e63926);
+}
+
+.case-swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ប៊ូតុងប្តូរស្នាដៃបន្ទាប់នៅបាតផ្ទាំង */
+.case-drawer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(245, 241, 236, 0.1);
+}
+
+.case-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(245, 241, 236, 0.16);
+    background: rgba(245, 241, 236, 0.04);
+    color: #f5f1ec;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.case-nav-btn:hover {
+    background: #f5f1ec;
+    color: #0a0a0a;
+    border-color: #f5f1ec;
+}
+
+.case-nav-btn.is-primary {
+    background: var(--accent-red, #e63926);
+    border-color: var(--accent-red, #e63926);
+    color: #ffffff;
+}
+
+.case-nav-btn.is-primary:hover {
+    background: #ff4834;
+    border-color: #ff4834;
+    color: #ffffff;
+}
+
+/* ជម្រុញឲ្យកាតស្នាដៃក្នុង Selected Work និង Filmstrip មើលទៅអាចចុចបាន */
+.work-item,
+.filmstrip-item,
+[data-project] {
+    cursor: pointer;
+}
+
+#featured img,
+.featured-section img,
+.featured-preview {
+    cursor: default;
+}
+
+@media (max-width: 768px) {
+    .case-drawer-panel {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        border-radius: 0;
+        border: none;
+    }
+
+    .case-drawer-body {
+        padding: 24px 20px 36px;
+    }
+
+    .case-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .case-story-grid {
+        grid-template-columns: 1fr;
+    }
+}

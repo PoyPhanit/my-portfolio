@@ -1,0 +1,136 @@
+/* ================= HERO KEROSENE LANTERN & INTERACTIVE "VISUALS" ================= */
+.hero-lantern-host {
+    position: relative;
+}
+
+/* ស្រទាប់ស្រមោលស្រាលបំផុត ដើម្បីរក្សារូបមុខខាងស្តាំឲ្យភ្លឺច្បាស់ជានិច្ច */
+.hero-lantern-shadow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(
+        circle var(--lantern-radius, 280px) at var(--lantern-x, 72%) var(--lantern-y, 46%),
+        rgba(10, 10, 10, 0.0) 0%,
+        rgba(10, 10, 10, 0.08) 45%,
+        rgba(10, 10, 10, 0.28) 78%,
+        rgba(10, 10, 10, 0.42) 100%
+    );
+    will-change: background;
+}
+
+/* ពន្លឺភ្លើងប្រេងកាតពណ៌មាសក្តៅ ឆួលបំភ្លឺជញ្ជាំង និងរូបភាពតាម Mouse */
+.hero-lantern-warmth {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: screen;
+    opacity: var(--lantern-flicker, 0.92);
+    background: radial-gradient(
+        circle calc(var(--lantern-radius, 280px) * 1.1) at var(--lantern-x, 72%) var(--lantern-y, 46%),
+        rgba(255, 224, 168, 0.34) 0%,
+        rgba(255, 168, 88, 0.16) 38%,
+        rgba(230, 57, 38, 0.06) 62%,
+        transparent 78%
+    );
+    will-change: opacity, background;
+}
+
+/* រក្សាអក្សរចំណងជើងឲ្យនៅពីលើពន្លឺ និងកុំឲ្យកាត់អក្សរ S ចុងក្រោយ */
+.hero-lantern-host .hero-content,
+.hero-lantern-host .hero-left,
+.hero-lantern-host .hero-text,
+.hero-lantern-host h1,
+.hero-lantern-host .hero-title {
+    position: relative;
+    z-index: 5;
+    overflow: visible !important;
+}
+
+/* រក្សាឈ្មោះ "Poy Phanit" ពណ៌ក្រហមឲ្យនៅទីតាំងដើម តែនៅពីលើ VISUALS ជានិច្ច និងមិនបាំង Mouse */
+.hero-lantern-host .hero-signature-top {
+    z-index: 20 !important;
+    pointer-events: none !important;
+}
+
+/* ================= អក្សរ V I S U A L S លោតដូចដាច់អំពូលភ្លើង & ចេញរូបក្នុងអក្សរ ================= */
+.visuals-char {
+    display: inline-block;
+    letter-spacing: -0.02em;
+    color: #f5f1ec;
+    -webkit-text-fill-color: #f5f1ec;
+    background-image: none;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    will-change: opacity, filter;
+}
+
+.visuals-char:hover,
+.visuals-char.is-lit {
+    background-image: var(--char-img);
+    background-size: 185% auto;
+    background-position: center center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px rgba(245, 241, 236, 0.38);
+    filter:
+        brightness(1.25)
+        contrast(1.15)
+        drop-shadow(0 0 14px rgba(230, 57, 38, 0.65))
+        drop-shadow(0 0 4px rgba(255, 230, 190, 0.55));
+    animation:
+        brokenBulbFlicker 0.44s steps(1, end) 1,
+        charPhotoFloat 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes brokenBulbFlicker {
+    0% {
+        opacity: 0.12;
+        filter: brightness(0.4) drop-shadow(0 0 2px rgba(230, 57, 38, 0.2));
+    }
+    15% {
+        opacity: 1;
+        filter: brightness(1.65) drop-shadow(0 0 22px rgba(255, 240, 210, 0.9));
+    }
+    28% {
+        opacity: 0.06;
+        filter: brightness(0.3);
+    }
+    42% {
+        opacity: 0.95;
+        filter: brightness(1.45) drop-shadow(0 0 18px rgba(230, 57, 38, 0.85));
+    }
+    56% {
+        opacity: 0.18;
+        filter: brightness(0.5);
+    }
+    72% {
+        opacity: 1;
+        filter: brightness(1.5) drop-shadow(0 0 20px rgba(255, 220, 180, 0.8));
+    }
+    84% {
+        opacity: 0.35;
+    }
+    100% {
+        opacity: 1;
+        filter:
+            brightness(1.25)
+            contrast(1.15)
+            drop-shadow(0 0 14px rgba(230, 57, 38, 0.65))
+            drop-shadow(0 0 4px rgba(255, 230, 190, 0.55));
+    }
+}
+
+@keyframes charPhotoFloat {
+    0% {
+        background-position: 42% 45%;
+    }
+    100% {
+        background-position: 58% 55%;
+    }
+}
