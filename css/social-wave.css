@@ -1,0 +1,159 @@
+/* ================= ការពារ NAVBAR និងផ្នែក CONTACT ឲ្យបង្ហាញច្បាស់ជានិច្ច ================= */
+header,
+nav,
+.navbar {
+    z-index: 999 !important;
+}
+
+#contact,
+.contact-footer,
+footer {
+    position: relative !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    z-index: 5 !important;
+}
+
+/* ================= EDITORIAL SOCIAL WAVE MARQUEE ================= */
+/* មិនដាក់ overflow: hidden លើ section មេ ដើម្បីរក្សា position: sticky របស់ Testimonials ឲ្យដើរធម្មតា */
+.social-wave-host {
+    position: relative;
+}
+
+/* រក្សាអក្សរ WORDS WORTH QUOTING ឲ្យនៅច្បាស់ពីលើខ្សែរលក */
+.social-wave-host h1,
+.social-wave-host h2,
+.social-wave-host .quote-title,
+.social-wave-host .testimonials-title {
+    position: relative;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* ស្រទាប់ខ្សែរលកកាត់គែមដោយខ្លួនឯង មិនប៉ះពាល់ការ Scroll ទំព័រ */
+.social-wave-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* ខ្សែបន្ទាត់ចុចៗរត់តាមគន្លងរលក */
+.social-wave-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.social-wave-path {
+    fill: none;
+    stroke: rgba(10, 10, 10, 0.14);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 7;
+}
+
+/* កាត Logo នីមួយៗ */
+.social-wave-tile {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    pointer-events: auto;
+    cursor: pointer;
+    will-change: transform;
+    transition:
+        background-color 0.28s ease,
+        color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+}
+
+.social-wave-tile.is-light {
+    background-color: #ffffff;
+    color: #0a0a0a;
+    border: 1.5px solid rgba(10, 10, 10, 0.16);
+    box-shadow:
+        0 12px 26px rgba(10, 10, 10, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.social-wave-tile.is-dark {
+    background-color: #0a0a0a;
+    color: #f5f1ec;
+    border: 1.5px solid rgba(10, 10, 10, 0.9);
+    box-shadow:
+        0 14px 30px rgba(10, 10, 10, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.social-wave-tile svg {
+    width: 23px;
+    height: 23px;
+    fill: currentColor;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-wave-tile:hover {
+    background-color: var(--accent-red, #e63926);
+    color: #ffffff;
+    border-color: var(--accent-red, #e63926);
+    box-shadow: 0 16px 34px rgba(230, 57, 38, 0.38);
+    z-index: 10;
+}
+
+.social-wave-tile:hover svg {
+    transform: scale(1.14);
+}
+
+.social-wave-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translate3d(-50%, 6px, 0);
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #0a0a0a;
+    color: #f5f1ec;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-wave-tile:hover .social-wave-tooltip {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+}
+
+@media (max-width: 768px) {
+    .social-wave-tile {
+        width: 44px;
+        height: 44px;
+        margin: -22px 0 0 -22px;
+        border-radius: 12px;
+    }
+
+    .social-wave-tile svg {
+        width: 19px;
+        height: 19px;
+    }
+}

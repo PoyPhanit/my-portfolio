@@ -1,0 +1,373 @@
+/* ================= EDITORIAL MEMORY GALLERY (3-PHASE SCROLL + AUTO EMITTER) ================= */
+.memory-tunnel-section {
+    position: relative;
+    width: 100%;
+    height: 340vh;
+    background-color: #f5f1ec;
+    color: #111111;
+    z-index: 4;
+}
+
+.memory-tunnel-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f5f1ec;
+}
+
+/* ================= ចំណុច RED DOT MATRIX & AUTO-PREVIEW EMITTER (ដូចក្នុងវីដេអូ) ================= */
+.memory-emitter-anchor {
+    position: absolute;
+    left: 50%;
+    top: 29%;
+    width: 128px;
+    height: 82px;
+    transform: translate3d(-50%, -50%, 0);
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.memory-dot-cloud {
+    position: absolute;
+    width: 68px;
+    height: 54px;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+    align-items: center;
+    justify-items: center;
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memory-dot-cloud span {
+    width: 2.5px;
+    height: 2.5px;
+    border-radius: 50%;
+    background-color: var(--accent-red, #e63926);
+    opacity: 0.78;
+}
+
+.memory-dot-cloud.is-dispersed {
+    opacity: 0.15;
+    transform: scale(1.35);
+}
+
+/* រូបភាពតូចដែលរីកចេញមកដោយស្វ័យប្រវត្តិពេលឈប់ Scroll */
+.memory-auto-card {
+    position: relative;
+    width: 118px;
+    height: 76px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #e5e0d8;
+    box-shadow: 0 12px 28px rgba(10, 10, 10, 0.14);
+    opacity: 0;
+    transform: scale(0.32);
+    pointer-events: none;
+    cursor: pointer;
+    transition:
+        opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.3s ease;
+}
+
+.memory-auto-card.is-bloomed {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.memory-auto-card.is-bloomed:hover {
+    transform: scale(1.16);
+    box-shadow: 0 18px 36px rgba(10, 10, 10, 0.22), 0 0 0 1.5px var(--accent-red, #e63926);
+}
+
+.memory-auto-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ================= អក្សរធំនៅកណ្ដាល (CLEAN GALLERY TYPOGRAPHY) ================= */
+.memory-center-editorial {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(560px, 86vw);
+    transform: translate3d(-50%, -50%, 0);
+    z-index: 6;
+    text-align: center;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.memory-main-heading {
+    font-size: clamp(2.1rem, 3.7vw, 3.45rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #111111;
+    margin: 0 0 12px 0;
+}
+
+.memory-main-heading span {
+    color: var(--accent-red, #e63926);
+}
+
+.memory-sub-caption {
+    font-size: clamp(0.84rem, 1vw, 0.96rem);
+    line-height: 1.55;
+    color: rgba(17, 17, 17, 0.58);
+    margin: 0 auto;
+    max-width: 430px;
+    font-weight: 400;
+}
+
+/* ================= ស្រទាប់រូបភាព ១០ សន្លឹកជុំវិញគែមអេក្រង់ (ZERO OVERLAP) ================= */
+.memory-stage-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.memory-photo-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    background-color: #e6e1d9;
+    box-shadow: 0 14px 32px rgba(10, 10, 10, 0.11);
+    cursor: pointer;
+    pointer-events: auto;
+    will-change: transform, opacity;
+    transition: box-shadow 0.3s ease;
+}
+
+.memory-photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memory-photo-card:hover {
+    box-shadow:
+        0 22px 46px rgba(10, 10, 10, 0.22),
+        0 0 0 1.5px var(--accent-red, #e63926);
+    z-index: 15 !important;
+}
+
+.memory-photo-card:hover img {
+    transform: scale(1.06);
+}
+
+.memory-card-tag {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 5px 8px;
+    border-radius: 3px;
+    background: rgba(12, 12, 14, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f5f1ec;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+    transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memory-photo-card:hover .memory-card-tag {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* របារប្រាប់វឌ្ឍនភាពតូចនៅបាតខាងក្រោម */
+.memory-hud-footer {
+    position: absolute;
+    left: clamp(20px, 4vw, 48px);
+    right: clamp(20px, 4vw, 48px);
+    bottom: 20px;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(17, 17, 17, 0.48);
+    pointer-events: none;
+}
+
+.memory-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.memory-progress-track {
+    width: 96px;
+    height: 1.5px;
+    background: rgba(17, 17, 17, 0.14);
+    overflow: hidden;
+}
+
+.memory-progress-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--accent-red, #e63926);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+}
+
+/* ================= LIGHTBOX MODAL (ចុចមើលរូបពេញ និងកំណត់ត្រា) ================= */
+.memory-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    background: rgba(10, 10, 10, 0.88);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(18px, 4vw, 42px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.memory-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.memory-lightbox-card {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    background: #121214;
+    border: 1px solid rgba(245, 241, 236, 0.14);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memory-lightbox.is-open .memory-lightbox-card {
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.memory-lightbox-media {
+    background: #080809;
+    max-height: 72vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.memory-lightbox-media img {
+    width: 100%;
+    height: 100%;
+    max-height: 72vh;
+    object-fit: cover;
+    display: block;
+}
+
+.memory-lightbox-info {
+    padding: clamp(22px, 3vw, 32px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #f5f1ec;
+}
+
+.memory-lb-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 1.8px;
+    color: var(--accent-red, #e63926);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.memory-lb-title {
+    font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.18;
+    margin: 0 0 12px 0;
+}
+
+.memory-lb-story {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(245, 241, 236, 0.74);
+    margin: 0;
+}
+
+.memory-lb-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(245, 241, 236, 0.1);
+    margin-top: 22px;
+}
+
+.memory-lb-btn {
+    background: rgba(245, 241, 236, 0.08);
+    border: 1px solid rgba(245, 241, 236, 0.16);
+    color: #f5f1ec;
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.memory-lb-btn:hover {
+    background: var(--accent-red, #e63926);
+    border-color: var(--accent-red, #e63926);
+}
+
+@media (max-width: 860px) {
+    .memory-lightbox-card {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-lightbox-media {
+        max-height: 44vh;
+    }
+
+    .memory-hud-footer span:first-child {
+        display: none;
+    }
+}

@@ -4,9 +4,13 @@ import { GlassyCaseStudyDrawer } from './case-drawer';
 import { InteractiveContactAndClock } from './contact-brief';
 import { CommandPaletteAndKineticFX } from './command-palette';
 import { HeroLanternAndVisualsFX } from './hero-fx';
+import { SocialWaveMarquee } from './social-wave';
+import { MemoryTunnelGallery } from './memory-tunnel';
 
 function bootstrapPortfolioFX(): void {
     new HeroLanternAndVisualsFX();
+    new SocialWaveMarquee();
+    new MemoryTunnelGallery();
 
     new WebGLHalftonePortrait({
         containerId: 'ts-webgl-stage'
