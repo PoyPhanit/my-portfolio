@@ -1,5 +1,6 @@
 const CONTACT_EMAIL = 'phanit.nssp2025@gmail.com';
 const PROFILE_AVATAR_SRC = '/images/email-profile.jpg';
+const COPIED_DURATION_MS = 3200;
 
 const DEFAULT_NOTE_HTML =
     'Direct to my inbox — I read every brief myself<br>and reply within <strong>48 hours</strong>.';
@@ -8,6 +9,7 @@ const COPIED_NOTE_HTML =
 
 export class ContactEmailNote {
     private blockEl: HTMLDivElement | null = null;
+    private triggerEl: HTMLButtonElement | null = null;
     private textEl: HTMLParagraphElement | null = null;
     private resetTimerId: number = 0;
 
@@ -20,7 +22,9 @@ export class ContactEmailNote {
     }
 
     private findInsertionTarget(contactRoot: HTMLElement): HTMLElement | null {
-        const candidates = Array.from(contactRoot.querySelectorAll<HTMLElement>('a, button, span, p, div'));
+        const candidates = Array.from(
+            contactRoot.querySelectorAll<HTMLElement>('a, button, span, p, div')
+        );
         let emailEl: HTMLElement | null = null;
 
         for (let i = 0; i < candidates.length; i++) {
@@ -34,7 +38,6 @@ export class ContactEmailNote {
 
         if (!emailEl) return null;
 
-        // ឡើងរកប្រអប់ជួរដែលផ្ទុកទាំង Email និងប៊ូតុង COPY EMAIL ដោយមិនឲ្យប៉ះចំណងជើង ឬ WebGL Canvas
         let target: HTMLElement = emailEl;
         while (target.parentElement && target.parentElement !== contactRoot) {
             const parent = target.parentElement;
@@ -105,6 +108,7 @@ export class ContactEmailNote {
         }
 
         this.blockEl = wrapper;
+        this.triggerEl = wrapper.querySelector<HTMLButtonElement>('#en-copy-trigger');
         this.textEl = wrapper.querySelector<HTMLParagraphElement>('#en-copy-text');
     }
 
@@ -126,29 +130,30 @@ export class ContactEmailNote {
                     }
                 }
             },
-            { threshold: 0.25 }
+            { threshold: 0.1 }
         );
 
         observer.observe(this.blockEl);
     }
 
     private triggerCopiedFeedback(): void {
-        if (!this.blockEl || !this.textEl) return;
+        if (!this.blockEl || !this.triggerEl || !this.textEl) return;
 
         this.blockEl.classList.add('is-copied');
+        this.triggerEl.dataset.copied = 'true';
         this.textEl.innerHTML = COPIED_NOTE_HTML;
 
         window.clearTimeout(this.resetTimerId);
         this.resetTimerId = window.setTimeout(() => {
-            if (!this.blockEl || !this.textEl) return;
+            if (!this.blockEl || !this.triggerEl || !this.textEl) return;
             this.blockEl.classList.remove('is-copied');
+            delete this.triggerEl.dataset.copied;
             this.textEl.innerHTML = DEFAULT_NOTE_HTML;
-        }, 3200);
+        }, COPIED_DURATION_MS);
     }
 
     private bindCopyFeedback(): void {
-        const triggerBtn = this.blockEl?.querySelector<HTMLButtonElement>('#en-copy-trigger');
-        triggerBtn?.addEventListener('click', () => {
+        this.triggerEl?.addEventListener('click', () => {
             if (navigator.clipboard?.writeText) {
                 navigator.clipboard.writeText(CONTACT_EMAIL).catch(() => undefined);
             }
@@ -159,6 +164,7 @@ export class ContactEmailNote {
             const target = e.target as HTMLElement | null;
             const clickable = target?.closest<HTMLElement>('button, a');
             if (!clickable || clickable.id === 'en-copy-trigger') return;
+            if (clickable.closest('#bookshelf-colophon-footer')) return;
 
             const label = (clickable.textContent ?? '').trim().toLowerCase();
             if (label.includes('copy email') || label.includes(CONTACT_EMAIL)) {

@@ -1,5 +1,16 @@
-/* ================= CONTACT EMAIL PROFILE NOTE (ABOVE EMAIL ROW) ================= */
+/* ================= CONTACT EMAIL PROFILE NOTE & COPIED ANIMATION ================= */
+.en-note-block,
+.en-note-block * {
+    box-sizing: border-box;
+}
+
 .en-note-block {
+    --en-dot: #e63926;
+    --en-ring-border: rgba(245, 241, 236, 0.32);
+    --en-halo: rgba(230, 57, 38, 0.85);
+    --en-glow-soft: rgba(230, 57, 38, 0.14);
+    --en-glow-strong: rgba(230, 57, 38, 0.44);
+
     position: relative;
     display: block;
     width: 100%;
@@ -12,7 +23,7 @@
     z-index: 4;
 }
 
-/* បន្ទាត់ស្តើងខាងលើ រលាយចូលផ្ទៃខ្មៅខាងស្តាំកុំឲ្យកាត់ឆ្លងរូប Halftone */
+/* បន្ទាត់ស្តើងខាងលើ រលាយបាត់ខាងស្តាំកុំឲ្យកាត់ឆ្លងរូប Halftone */
 .en-note-block::before {
     content: '';
     position: absolute;
@@ -22,35 +33,61 @@
     height: 1px;
     background: linear-gradient(
         to right,
-        rgba(245, 241, 236, 0.16) 0%,
+        rgba(245, 241, 236, 0.18) 0%,
         rgba(245, 241, 236, 0.08) 68%,
         transparent 100%
     );
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .en-note-block.is-visible::before {
     transform: scaleX(1);
 }
 
+.en-note-block.is-copied::before {
+    background: linear-gradient(
+        to right,
+        rgba(34, 197, 94, 0.48) 0%,
+        rgba(34, 197, 94, 0.14) 68%,
+        transparent 100%
+    );
+}
+
+/* ប្តូរអថេរពណ៌ទាំងអស់ទៅបៃតងមរកតពេញមួយរយៈពេលបង្ហាញ Copied */
+.en-note-block.is-copied,
+.en-note-trigger[data-copied="true"] {
+    --en-dot: #22c55e;
+    --en-ring-border: rgba(34, 197, 94, 0.88);
+    --en-halo: rgba(34, 197, 94, 0.94);
+    --en-glow-soft: rgba(34, 197, 94, 0.24);
+    --en-glow-strong: rgba(34, 197, 94, 0.66);
+}
+
 .en-note-trigger {
+    -webkit-appearance: none;
+    appearance: none;
     display: inline-flex;
     align-items: center;
     gap: 18px;
     max-width: 100%;
-    padding: 0;
+    padding: 4px 0;
+    margin: 0;
     background: transparent;
     border: none;
     text-align: left;
     cursor: pointer;
-    color: inherit;
+    color: rgba(245, 241, 236, 0.68);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 14px, 0);
     transition:
-        opacity 0.7s ease 0.12s,
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .en-note-block.is-visible .en-note-trigger {
@@ -58,70 +95,79 @@
     transform: translate3d(0, 0, 0);
 }
 
-/* ស៊ុមរង្វង់មូល Profile ទំហំ 56px ជាមួយចំណុចស្ថានភាព */
+/* ចាក់សោទំហំស៊ុមរង្វង់ Profile ឲ្យនៅត្រឹម 56 × 56 px */
 .en-avatar-wrap {
     position: relative;
+    display: block;
     width: 56px;
     height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    max-width: 56px;
+    max-height: 56px;
     flex-shrink: 0;
 }
 
-.en-avatar-ring {
-    width: 100%;
-    height: 100%;
+/* រលកស៊ុមសាយចេញក្រៅរង្វង់យឺតៗ (បៃតងពេល Copied, ទឹកក្រូចពេល Direct to my inbox) */
+.en-avatar-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
     border-radius: 50%;
-    padding: 2px;
-    background-color: #0a0a0a;
-    border: 1px solid rgba(245, 241, 236, 0.22);
-    overflow: hidden;
+    border: 1.5px solid var(--en-halo);
+    z-index: 0;
+    pointer-events: none;
+    transition: border-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: enHaloRipple 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform, opacity;
+}
+
+.en-avatar-ring {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #0a0a0a;
+    border: 1.5px solid var(--en-ring-border);
     transition:
-        border-color 0.32s ease,
-        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: enRingGlow 3.4s ease-in-out infinite;
+    will-change: box-shadow, transform;
 }
 
 .en-note-trigger:hover .en-avatar-ring {
-    border-color: var(--accent-red, #e63926);
-    transform: scale(1.04);
+    transform: scale(1.05);
 }
 
-.en-note-block.is-copied .en-avatar-ring {
-    border-color: rgba(74, 222, 128, 0.72);
-}
-
+/* រូបពណ៌ធម្មជាតិ ១០០% ជាមួយចលនាដកដង្ហើមយឺតស្រទន់ */
 .en-avatar-img {
+    display: block;
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
     object-position: 50% 20%;
-    filter: grayscale(0%) contrast(1.04) brightness(1) saturate(1.08);
-    display: block;
-    transform: scale(1);
-    animation: enColorBloom 1.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    filter: grayscale(0%) contrast(1.05) brightness(1) saturate(1.1);
+    animation: enAvatarBreathe 5.2s ease-in-out infinite;
     transition:
-        filter 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, filter;
 }
 
 .en-note-trigger:hover .en-avatar-img {
-    filter: grayscale(0%) contrast(1.06) brightness(1.04) saturate(1.18);
-    transform: scale(1.08);
+    animation-play-state: paused;
+    filter: grayscale(0%) contrast(1.08) brightness(1.05) saturate(1.2);
+    transform: scale(1.18);
 }
 
-@keyframes enColorBloom {
-    0% {
-        filter: grayscale(85%) contrast(1.12) brightness(0.94) saturate(0.35);
-        transform: scale(1.09);
-    }
-    100% {
-        filter: grayscale(0%) contrast(1.04) brightness(1) saturate(1.08);
-        transform: scale(1);
-    }
-}
 .en-avatar-fallback {
     width: 100%;
     height: 100%;
@@ -142,6 +188,7 @@
     display: none;
 }
 
+/* ចំណុចស្ថានភាពជ្រុងក្រោមស្តាំ — ទឹកក្រូច #e63926 ⇄ បៃតង #22c55e */
 .en-status-dot {
     position: absolute;
     right: 1px;
@@ -149,49 +196,90 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background-color: var(--accent-red, #e63926);
+    background-color: var(--en-dot);
     border: 2px solid #0a0a0a;
+    z-index: 3;
+    pointer-events: none;
     transition:
-        background-color 0.28s ease,
-        box-shadow 0.28s ease,
-        transform 0.28s ease;
+        background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.en-note-block.is-copied .en-status-dot {
-    background-color: #4ade80;
-    box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
-    transform: scale(1.12);
+.en-note-block.is-copied .en-status-dot,
+.en-note-trigger[data-copied="true"] .en-status-dot {
+    background-color: #22c55e;
+    box-shadow: 0 0 12px 2px rgba(34, 197, 94, 0.85);
+    animation: enDotPulse 1.6s ease-in-out infinite;
 }
 
-/* អក្សរ ២ ជួរនៅខាងស្តាំរង្វង់ Profile */
+/* អក្សរ ២ ជួរខាងស្តាំរង្វង់ Profile */
 .en-copy-text {
     margin: 0;
     max-width: 390px;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: clamp(0.92rem, 1.05vw, 1.02rem);
     font-weight: 400;
     line-height: 1.48;
     letter-spacing: -0.01em;
-    color: rgba(245, 241, 236, 0.62);
-    transition: color 0.28s ease;
+    color: rgba(245, 241, 236, 0.66);
+    transition: color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .en-copy-text strong {
-    font-weight: 500;
-    color: rgba(245, 241, 236, 0.92);
+    font-weight: 600;
+    color: rgba(245, 241, 236, 0.94);
+    transition: color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.en-note-trigger:hover .en-copy-text {
-    color: rgba(245, 241, 236, 0.8);
+.en-copy-accent {
+    color: #4ade80;
+    font-weight: 600;
 }
 
 .en-note-block.is-copied .en-copy-text {
     color: rgba(245, 241, 236, 0.92);
 }
 
-.en-copy-accent {
-    color: #4ade80;
-    font-weight: 500;
+.en-note-block.is-copied .en-copy-text strong {
+    color: #86efac;
+}
+
+@keyframes enAvatarBreathe {
+    0%, 100% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+        transform: scale(1.14) translate3d(0, -1.5px, 0);
+    }
+}
+
+@keyframes enHaloRipple {
+    0% {
+        transform: scale(0.98);
+        opacity: 0.85;
+    }
+    78%, 100% {
+        transform: scale(1.54);
+        opacity: 0;
+    }
+}
+
+@keyframes enRingGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 var(--en-glow-soft);
+    }
+    50% {
+        box-shadow: 0 0 20px 3px var(--en-glow-strong);
+    }
+}
+
+@keyframes enDotPulse {
+    0%, 100% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1.38);
+    }
 }
 
 @media (max-width: 640px) {
@@ -203,6 +291,10 @@
     .en-avatar-wrap {
         width: 48px;
         height: 48px;
+        min-width: 48px;
+        min-height: 48px;
+        max-width: 48px;
+        max-height: 48px;
     }
 
     .en-copy-text {
