@@ -6,9 +6,10 @@ export interface MemoryEntry {
 }
 
 /* ============================================================================
-   កន្លែងបញ្ចូលរូបភាពអនុស្សាវរីយ៍របស់អ្នក (ប្តូរ Link រូបភាព និងអក្សរនៅទីនេះ)
+   កន្លែងបញ្ចូលរូបភាពអនុស្សាវរីយ៍ទាំង ២០ សន្លឹក (01-10: ជុំទី ១ | 11-20: ជុំទី ២)
    ============================================================================ */
 const MEMORIES_DATA: MemoryEntry[] = [
+    // --- ជុំទី ១ (១០ សន្លឹកដំបូង) ---
     {
         image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85',
         title: 'Golden Hour Horizon',
@@ -68,40 +69,125 @@ const MEMORIES_DATA: MemoryEntry[] = [
         title: 'Reflection at Dusk',
         dateLocation: 'WEST BARAY • 2026',
         story: 'Mirror-still water at sunset after walking the evening trail.'
+    },
+
+    // --- ជុំទី ២ (១០ សន្លឹកបន្ថែម លេចចេញពេលជុំទី ១ ជិតបាត់) ---
+    {
+        image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85',
+        title: 'Chasing Horizons',
+        dateLocation: 'ROAD TRIP • 2026',
+        story: 'Looking forward to the next chapter while keeping every lesson from the journey.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=85',
+        title: 'Warm Sunlight Study',
+        dateLocation: 'ANGKOR DISTRICT • 2026',
+        story: 'Testing warm highlights and deep shadows during late afternoon golden light.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85',
+        title: 'Ridge Above Mist',
+        dateLocation: 'SUMMIT WALK • 2026',
+        story: 'Crisp mountain air and silent peaks captured before sunrise.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85',
+        title: 'Ocean Rhythm',
+        dateLocation: 'COASTAL ARCHIVE • 2026',
+        story: 'Soft waves and minimal horizons—studying motion and calm textures.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85',
+        title: 'Candid Laughter',
+        dateLocation: 'COMMUNITY DAY • 2026',
+        story: 'Genuine smiles and unscripted energy shared with teammates and friends.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=900&q=85',
+        title: 'Emerald Valley',
+        dateLocation: 'COUNTRYSIDE • 2026',
+        story: 'Rain-washed hills glowing under dramatic late-day cloud breaks.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85',
+        title: 'Graphite & Sketchbook',
+        dateLocation: 'NIGHT STUDIO • 2026',
+        story: 'Hand-drawn studies and visual composition notes before moving to digital.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=85',
+        title: 'Sunbeams in Forest',
+        dateLocation: 'WOODLAND TRAIL • 2026',
+        story: 'Light rays cutting through ancient canopy—nature’s own cinema lighting.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
+        title: 'Quiet Determination',
+        dateLocation: 'PORTRAIT SERIES • 2026',
+        story: 'Character study focusing on eyes, shadow falloff, and honest presence.'
+    },
+    {
+        image: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=85',
+        title: 'Still Waters',
+        dateLocation: 'FINAL FRAME • 2026',
+        story: 'Ending the reel with calm reflections and gratitude for every step.'
     }
 ];
 
 interface GallerySlot {
-    xPct: number; // ទីតាំងកណ្ដាល X គិតជាភាគរយទទឹងអេក្រង់ (0 -> 1)
-    yPct: number; // ទីតាំងកណ្ដាល Y គិតជាភាគរយកម្ពស់អេក្រង់ (0 -> 1)
-    wVw: number;  // ទទឹងកាតគិតជា vw
-    hVh: number;  // កម្ពស់កាតគិតជា vh
-    delay: number; // លំដាប់ផ្ទុះចេញ (0 -> 0.16)
+    xPct: number;
+    yPct: number;
+    wVw: number;
+    hVh: number;
+    delay: number;
 }
 
-/* ប្លង់ស្ថាបត្យកម្ម ១០ ប្រអប់ជុំវិញគែមអេក្រង់៖ ធានាមិនជាន់គ្នា មិនបាំង Navbar និងមិនបាំងអក្សរកណ្ដាល 100% */
-const GALLERY_SLOTS: GallerySlot[] = [
-    // ជួរខាងលើ (4 សន្លឹក — ទុកចន្លោះកណ្ដាល 42vw -> 58vw ឲ្យ Red Dot Matrix ដំណើរការ)
-    { xPct: 0.11, yPct: 0.19, wVw: 14.5, hVh: 16.5, delay: 0.00 },
-    { xPct: 0.33, yPct: 0.18, wVw: 12.5, hVh: 16.5, delay: 0.04 },
-    { xPct: 0.67, yPct: 0.18, wVw: 12.5, hVh: 16.5, delay: 0.06 },
-    { xPct: 0.89, yPct: 0.19, wVw: 14.5, hVh: 16.5, delay: 0.02 },
+/* ប្លង់ជុំទី ១ (១០ សន្លឹក) — ទុកចន្លោះកណ្ដាល និងរបារខាងក្រោមយ៉ាងស្រឡះ */
+const WAVE_ONE_SLOTS: GallerySlot[] = [
+    { xPct: 0.11, yPct: 0.19, wVw: 14.0, hVh: 15.5, delay: 0.00 },
+    { xPct: 0.32, yPct: 0.18, wVw: 12.2, hVh: 15.5, delay: 0.025 },
+    { xPct: 0.68, yPct: 0.18, wVw: 12.2, hVh: 15.5, delay: 0.035 },
+    { xPct: 0.89, yPct: 0.19, wVw: 14.0, hVh: 15.5, delay: 0.015 },
 
-    // ចំហៀងឆ្វេង-ស្តាំ (2 សន្លឹក — ទុកចន្លោះកណ្ដាល 22vw -> 78vw ឲ្យអក្សរធំឈរយ៉ាងស្រឡះ)
-    { xPct: 0.09, yPct: 0.50, wVw: 13.0, hVh: 18.0, delay: 0.08 },
-    { xPct: 0.91, yPct: 0.50, wVw: 13.0, hVh: 18.0, delay: 0.10 },
+    { xPct: 0.09, yPct: 0.49, wVw: 12.5, hVh: 17.5, delay: 0.045 },
+    { xPct: 0.91, yPct: 0.49, wVw: 12.5, hVh: 17.5, delay: 0.055 },
 
-    // ជួរខាងក្រោម (4 សន្លឹក)
-    { xPct: 0.11, yPct: 0.81, wVw: 14.5, hVh: 16.5, delay: 0.05 },
-    { xPct: 0.35, yPct: 0.82, wVw: 13.0, hVh: 16.5, delay: 0.12 },
-    { xPct: 0.65, yPct: 0.82, wVw: 13.0, hVh: 16.5, delay: 0.14 },
-    { xPct: 0.89, yPct: 0.81, wVw: 14.5, hVh: 16.5, delay: 0.07 }
+    { xPct: 0.11, yPct: 0.78, wVw: 14.0, hVh: 15.5, delay: 0.03 },
+    { xPct: 0.34, yPct: 0.79, wVw: 12.5, hVh: 15.5, delay: 0.065 },
+    { xPct: 0.66, yPct: 0.79, wVw: 12.5, hVh: 15.5, delay: 0.075 },
+    { xPct: 0.89, yPct: 0.78, wVw: 14.0, hVh: 15.5, delay: 0.04 }
+];
+
+/* ប្លង់ជុំទី ២ (១០ សន្លឹក) — ប្តូរមុំបន្តិចឲ្យប្លែកភ្នែក ពេលរូបជុំទី ១ ជិតបាត់ */
+const WAVE_TWO_SLOTS: GallerySlot[] = [
+    { xPct: 0.13, yPct: 0.20, wVw: 13.5, hVh: 15.5, delay: 0.01 },
+    { xPct: 0.33, yPct: 0.17, wVw: 12.5, hVh: 15.0, delay: 0.03 },
+    { xPct: 0.67, yPct: 0.17, wVw: 12.5, hVh: 15.0, delay: 0.02 },
+    { xPct: 0.87, yPct: 0.20, wVw: 13.5, hVh: 15.5, delay: 0.04 },
+
+    { xPct: 0.095, yPct: 0.50, wVw: 12.8, hVh: 17.5, delay: 0.05 },
+    { xPct: 0.905, yPct: 0.50, wVw: 12.8, hVh: 17.5, delay: 0.06 },
+
+    { xPct: 0.12, yPct: 0.79, wVw: 13.5, hVh: 15.5, delay: 0.035 },
+    { xPct: 0.35, yPct: 0.78, wVw: 12.5, hVh: 15.5, delay: 0.07 },
+    { xPct: 0.65, yPct: 0.78, wVw: 12.5, hVh: 15.5, delay: 0.055 },
+    { xPct: 0.88, yPct: 0.79, wVw: 13.5, hVh: 15.5, delay: 0.025 }
 ];
 
 interface GalleryCardNode {
     el: HTMLDivElement;
     slot: GallerySlot;
-    index: number;
+    wave: 1 | 2;
+    memoryIndex: number;
+    hovered: boolean;
+    // ប៉ារ៉ាម៉ែត្រសម្រាប់ចលនាអណ្តែតលើអាកាសពេលនៅស្ងៀម
+    phaseX: number;
+    phaseY: number;
+    freqX: number;
+    freqY: number;
+    ampX: number;
+    ampY: number;
+    rotAmp: number;
 }
 
 export class MemoryTunnelGallery {
@@ -114,20 +200,21 @@ export class MemoryTunnelGallery {
     private autoCardImgEl: HTMLImageElement | null = null;
     private progressBarEl: HTMLDivElement | null = null;
     private countLabelEl: HTMLSpanElement | null = null;
+    private waveLabelEl: HTMLSpanElement | null = null;
 
     private cards: GalleryCardNode[] = [];
     private smoothProgress: number = 0;
     private lastRawProgress: number = 0;
     private lastScrollTimestamp: number = performance.now();
+    private idleFloatStrength: number = 1;
+    private clockStart: number = performance.now();
 
     private mouseX: number = 0;
     private mouseY: number = 0;
     private smoothMouseX: number = 0;
     private smoothMouseY: number = 0;
 
-    // ប្រព័ន្ធ Auto-Bloom ពេលឈប់ Scroll
     private autoIndex: number = 0;
-    private autoTimerId: number = 0;
     private isAutoCardHovered: boolean = false;
 
     private lightboxEl: HTMLDivElement | null = null;
@@ -191,7 +278,7 @@ export class MemoryTunnelGallery {
                 </div>
 
                 <div class="memory-hud-footer">
-                    <span>[ 07 ] PERSONAL ARCHIVE — CLICK ANY FRAME</span>
+                    <span id="memory-wave-label">[ 07 ] PERSONAL ARCHIVE — SET 01 / 02</span>
                     <div class="memory-progress-wrap">
                         <span id="memory-hud-counter">01 / ${String(MEMORIES_DATA.length).padStart(2, '0')}</span>
                         <div class="memory-progress-track">
@@ -213,41 +300,73 @@ export class MemoryTunnelGallery {
         this.autoCardImgEl = section.querySelector<HTMLImageElement>('#memory-auto-img');
         this.progressBarEl = section.querySelector<HTMLDivElement>('#memory-progress-bar');
         this.countLabelEl = section.querySelector<HTMLSpanElement>('#memory-hud-counter');
+        this.waveLabelEl = section.querySelector<HTMLSpanElement>('#memory-wave-label');
 
-        this.populatePerimeterCards();
+        this.populateAllTwentyCards();
     }
 
-    private populatePerimeterCards(): void {
+    private createCardNode(slot: GallerySlot, wave: 1 | 2, memoryIndex: number, seed: number): void {
         if (!this.stageEl) return;
+        const memory = MEMORIES_DATA[memoryIndex % MEMORIES_DATA.length];
 
-        GALLERY_SLOTS.forEach((slot, idx) => {
-            const memory = MEMORIES_DATA[idx % MEMORIES_DATA.length];
+        const card = document.createElement('div');
+        card.className = 'memory-photo-card';
+        card.style.width = `${slot.wVw}vw`;
+        card.style.height = `${slot.hVh}vh`;
+        card.style.marginLeft = `${-(slot.wVw * 0.5)}vw`;
+        card.style.marginTop = `${-(slot.hVh * 0.5)}vh`;
 
-            const card = document.createElement('div');
-            card.className = 'memory-photo-card';
-            card.style.width = `${slot.wVw}vw`;
-            card.style.height = `${slot.hVh}vh`;
-            card.style.marginLeft = `${-(slot.wVw * 0.5)}vw`;
-            card.style.marginTop = `${-(slot.hVh * 0.5)}vh`;
+        card.innerHTML = `
+            <img src="${memory.image}" alt="${memory.title}" loading="lazy" />
+            <div class="memory-card-tag">
+                <span>${memory.title}</span>
+                <span>↗</span>
+            </div>
+        `;
 
-            card.innerHTML = `
-                <img src="${memory.image}" alt="${memory.title}" loading="lazy" />
-                <div class="memory-card-tag">
-                    <span>${memory.title}</span>
-                    <span>↗</span>
-                </div>
-            `;
+        const node: GalleryCardNode = {
+            el: card,
+            slot,
+            wave,
+            memoryIndex,
+            hovered: false,
+            phaseX: seed * 1.37,
+            phaseY: seed * 2.19 + 0.8,
+            freqX: 0.72 + (seed % 5) * 0.11,
+            freqY: 0.64 + (seed % 4) * 0.13,
+            ampX: 7 + (seed % 4) * 1.6,
+            ampY: 9 + (seed % 3) * 2.2,
+            rotAmp: 1.15 + (seed % 3) * 0.35
+        };
 
-            card.addEventListener('click', () => {
-                this.openLightbox(idx % MEMORIES_DATA.length);
-            });
+        card.addEventListener('mouseenter', () => {
+            node.hovered = true;
+        });
 
-            this.stageEl?.appendChild(card);
-            this.cards.push({ el: card, slot, index: idx });
+        card.addEventListener('mouseleave', () => {
+            node.hovered = false;
+        });
+
+        card.addEventListener('click', () => {
+            this.openLightbox(memoryIndex);
+        });
+
+        this.stageEl.appendChild(card);
+        this.cards.push(node);
+    }
+
+    private populateAllTwentyCards(): void {
+        // បង្កើតជុំទី ១ (១០ សន្លឹក: index 0 -> 9)
+        WAVE_ONE_SLOTS.forEach((slot, idx) => {
+            this.createCardNode(slot, 1, idx, idx + 1);
+        });
+
+        // បង្កើតជុំទី ២ (១០ សន្លឹក: index 10 -> 19)
+        WAVE_TWO_SLOTS.forEach((slot, idx) => {
+            this.createCardNode(slot, 2, idx + 10, idx + 14);
         });
     }
 
-    /* ប្រព័ន្ធ Auto-Bloom នៅកណ្ដាលខាងលើអក្សរ៖ ពេលឈប់ Scroll គ្រាប់ចុចក្រហមនឹងពង្រីករូបភាពចេញមកដោយស្វ័យប្រវត្តិ */
     private startAutoEmitterCycle(): void {
         if (!this.autoCardEl || !this.dotCloudEl || !this.autoCardImgEl) return;
 
@@ -262,8 +381,8 @@ export class MemoryTunnelGallery {
         });
 
         const cycleStep = (): void => {
-            const isIdle = performance.now() - this.lastScrollTimestamp > 320;
-            const inActiveZone = this.smoothProgress > 0.24 && this.smoothProgress < 0.78;
+            const isIdle = performance.now() - this.lastScrollTimestamp > 300;
+            const inActiveZone = this.smoothProgress > 0.18 && this.smoothProgress < 0.86;
 
             if (isIdle && inActiveZone && !this.isAutoCardHovered) {
                 const currentMem = MEMORIES_DATA[this.autoIndex];
@@ -272,11 +391,9 @@ export class MemoryTunnelGallery {
                     this.autoCardImgEl.alt = currentMem.title;
                 }
 
-                // ពង្រីករូបភាពច្បាស់ចេញពីគ្រាប់ចុចក្រហម
                 this.dotCloudEl?.classList.add('is-dispersed');
                 this.autoCardEl?.classList.add('is-bloomed');
 
-                // បន្ទាប់ពីបង្ហាញរូបបាន 2.4 វិនាទី បង្រួមចូលគ្រាប់ចុចក្រហមវិញ ហើយប្តូរទៅរូបបន្ទាប់
                 window.setTimeout(() => {
                     if (this.isAutoCardHovered) return;
                     this.autoCardEl?.classList.remove('is-bloomed');
@@ -286,7 +403,7 @@ export class MemoryTunnelGallery {
             }
         };
 
-        this.autoTimerId = window.setInterval(cycleStep, 3400);
+        window.setInterval(cycleStep, 3400);
     }
 
     private buildLightbox(): void {
@@ -389,11 +506,19 @@ export class MemoryTunnelGallery {
         requestAnimationFrame(this.animate);
         if (!this.sectionEl) return;
 
+        const now = performance.now();
+        const t = (now - this.clockStart) * 0.001;
+
         const rawProgress = this.computeScrollProgress();
-        if (Math.abs(rawProgress - this.lastRawProgress) > 0.0004) {
+        if (Math.abs(rawProgress - this.lastRawProgress) > 0.00035) {
             this.lastRawProgress = rawProgress;
-            this.lastScrollTimestamp = performance.now();
+            this.lastScrollTimestamp = now;
         }
+
+        // វាស់ស្ទង់ថាតើអ្នកប្រើប្រាស់កំពុងនៅស្ងៀម (Idle) ឬកំពុងអូស Scroll
+        const isIdle = now - this.lastScrollTimestamp > 180;
+        const targetFloatStrength = isIdle ? 1.0 : 0.22;
+        this.idleFloatStrength += (targetFloatStrength - this.idleFloatStrength) * 0.05;
 
         this.smoothProgress += (rawProgress - this.smoothProgress) * 0.11;
         this.smoothMouseX += (this.mouseX - this.smoothMouseX) * 0.08;
@@ -416,13 +541,16 @@ export class MemoryTunnelGallery {
             this.countLabelEl.textContent = `${String(activeNum).padStart(2, '0')} / ${String(MEMORIES_DATA.length).padStart(2, '0')}`;
         }
 
-        /* =========================================================================
-           ដំណាក់កាលទី ១ (0.00 -> 0.24): អក្សរ "Memories worth keeping." ធ្លាក់ស្រទន់មកកណ្ដាលមុនគេ
-           ========================================================================= */
-        const textDropRaw = Math.max(0, Math.min(1, this.smoothProgress / 0.22));
+        if (this.waveLabelEl) {
+            const currentSet = this.smoothProgress >= 0.48 ? 'SET 02 / 02' : 'SET 01 / 02';
+            this.waveLabelEl.textContent = `[ 07 ] PERSONAL ARCHIVE — ${currentSet}`;
+        }
+
+        // ដំណាក់កាលទី ១៖ អក្សរ "Memories worth keeping." ធ្លាក់ស្រទន់មកកណ្ដាលមុនគេ
+        const textDropRaw = Math.max(0, Math.min(1, this.smoothProgress / 0.14));
         const textDropEase = this.easeOutCubic(textDropRaw);
         const textExitFade =
-            this.smoothProgress > 0.82 ? Math.max(0, 1 - (this.smoothProgress - 0.82) / 0.16) : 1;
+            this.smoothProgress > 0.88 ? Math.max(0, 1 - (this.smoothProgress - 0.88) / 0.11) : 1;
 
         if (this.centerTextEl) {
             const dropOffsetY = (1 - textDropEase) * -72;
@@ -431,47 +559,61 @@ export class MemoryTunnelGallery {
             this.centerTextEl.style.transform = `translate3d(calc(-50% + ${(-this.smoothMouseX * 6).toFixed(1)}px), calc(-50% + ${(dropOffsetY - this.smoothMouseY * 6).toFixed(1)}px), 0)`;
         }
 
-        // បង្ហាញ Red Dot Matrix Emitter បន្ទាប់ពីអក្សរធ្លាក់មកដល់កណ្ដាលរួច
         if (this.emitterAnchorEl) {
-            const emitterIn = Math.max(0, Math.min(1, (this.smoothProgress - 0.2) / 0.1));
+            const emitterIn = Math.max(0, Math.min(1, (this.smoothProgress - 0.13) / 0.08));
             this.emitterAnchorEl.style.opacity = (emitterIn * textExitFade).toFixed(3);
         }
 
-        /* =========================================================================
-           ដំណាក់កាលទី ២ (0.24 -> 0.54): រូបភាព ១០ សន្លឹកផ្ទុះចេញពីកណ្ដាលទៅឈរជុំវិញគែម
-           ដំណាក់កាលទី ៣ (0.68 -> 1.00): រូបភាពរំកិលចេញទៅគែមអេក្រង់យ៉ាងរលូនមុនចប់ផ្នែក
-           ========================================================================= */
+        // គណនាចលនាសម្រាប់រូបភាពទាំង ២០ សន្លឹក (ជុំទី ១ និង ជុំទី ២)
         for (let i = 0; i < this.cards.length; i++) {
             const card = this.cards[i];
             const targetX = card.slot.xPct * viewW;
             const targetY = card.slot.yPct * viewH;
 
-            // ដំណាក់កាលផ្ទុះចេញ (Bloom: 0 -> 1)
-            const bloomStart = 0.23 + card.slot.delay;
-            const bloomRaw = Math.max(0, Math.min(1, (this.smoothProgress - bloomStart) / 0.24));
-            const bloom = this.easeOutCubic(bloomRaw);
+            let bloom = 0;
+            let exit = 0;
 
-            // ដំណាក់កាលហោះចេញពេលអូស Scroll ហួស (Exit: 0 -> 1)
-            const exitStart = 0.68 + card.slot.delay * 0.4;
-            const exitRaw = Math.max(0, Math.min(1, (this.smoothProgress - exitStart) / 0.28));
-            const exit = this.easeInOutCubic(exitRaw);
+            if (card.wave === 1) {
+                // ជុំទី ១ (១០ សន្លឹក): ផ្ទុះចេញ 0.15 -> 0.30 | រំកិលចេញជិតបាត់ 0.43 -> 0.58
+                const bStart = 0.15 + card.slot.delay;
+                const bRaw = Math.max(0, Math.min(1, (this.smoothProgress - bStart) / 0.15));
+                bloom = this.easeOutCubic(bRaw);
 
-            // គណនាទីតាំង៖ ចេញពីកណ្ដាល -> ឈប់នៅប្លង់ស្អាត -> រុញចេញទៅគែមក្រៅពេលអូសបន្ត
+                const eStart = 0.43 + card.slot.delay * 0.45;
+                const eRaw = Math.max(0, Math.min(1, (this.smoothProgress - eStart) / 0.15));
+                exit = this.easeInOutCubic(eRaw);
+            } else {
+                // ជុំទី ២ (១០ សន្លឹក): ផុសឡើងភ្លាមពេលជុំទី ១ ជិតបាត់ (0.47 -> 0.62) | រំកិលចេញ 0.77 -> 0.93
+                const bStart = 0.47 + card.slot.delay;
+                const bRaw = Math.max(0, Math.min(1, (this.smoothProgress - bStart) / 0.15));
+                bloom = this.easeOutCubic(bRaw);
+
+                const eStart = 0.77 + card.slot.delay * 0.45;
+                const eRaw = Math.max(0, Math.min(1, (this.smoothProgress - eStart) / 0.16));
+                exit = this.easeInOutCubic(eRaw);
+            }
+
             const dirX = targetX - centerX;
             const dirY = targetY - centerY;
 
-            const currentX = centerX + dirX * bloom + dirX * 0.55 * exit + this.smoothMouseX * 14 * bloom;
-            const currentY = centerY + dirY * bloom + dirY * 0.55 * exit + this.smoothMouseY * 12 * bloom;
+            // ចលនាអណ្តែតលើអាកាសតិចៗ (Zero-Gravity Drift) ពេលអ្នកប្រើប្រាស់នៅស្ងៀម
+            const hoverDamp = card.hovered ? 0.15 : 1.0;
+            const floatWeight = this.idleFloatStrength * bloom * (1 - exit) * hoverDamp;
+            const floatX = Math.sin(t * card.freqX + card.phaseX) * card.ampX * floatWeight;
+            const floatY = Math.cos(t * card.freqY + card.phaseY) * card.ampY * floatWeight;
+            const floatRot = Math.sin(t * 0.72 + card.phaseX) * card.rotAmp * floatWeight;
 
-            // ទំហំ៖ រីកពី 0.12 -> 1.00 (ច្បាស់ឥតព្រិល) -> 1.24 ពេលចាកចេញ
+            const currentX =
+                centerX + dirX * bloom + dirX * 0.56 * exit + this.smoothMouseX * 13 * bloom + floatX;
+            const currentY =
+                centerY + dirY * bloom + dirY * 0.56 * exit + this.smoothMouseY * 11 * bloom + floatY;
+
             const scale = 0.12 + 0.88 * bloom + 0.24 * exit;
-
-            // ភាពច្បាស់៖ លេចចេញស្រទន់ពេលផ្ទុះ ហើយរលាយបាត់មុនប៉ះគែមអេក្រង់
             const opacity = bloom * (1 - exit);
 
             card.el.style.opacity = opacity.toFixed(3);
             card.el.style.pointerEvents = opacity > 0.55 && exit < 0.35 ? 'auto' : 'none';
-            card.el.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+            card.el.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) rotate(${floatRot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         }
     };
 }

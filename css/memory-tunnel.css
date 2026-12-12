@@ -1,8 +1,8 @@
-/* ================= EDITORIAL MEMORY GALLERY (3-PHASE SCROLL + AUTO EMITTER) ================= */
+/* ================= EDITORIAL MEMORY GALLERY (2 WAVES OF 10 + ZERO-GRAVITY FLOAT) ================= */
 .memory-tunnel-section {
     position: relative;
     width: 100%;
-    height: 340vh;
+    height: 460vh;
     background-color: #f5f1ec;
     color: #111111;
     z-index: 4;
@@ -17,7 +17,7 @@
     background-color: #f5f1ec;
 }
 
-/* ================= ចំណុច RED DOT MATRIX & AUTO-PREVIEW EMITTER (ដូចក្នុងវីដេអូ) ================= */
+/* ================= ចំណុច RED DOT MATRIX & AUTO-PREVIEW EMITTER ================= */
 .memory-emitter-anchor {
     position: absolute;
     left: 50%;
@@ -58,7 +58,6 @@
     transform: scale(1.35);
 }
 
-/* រូបភាពតូចដែលរីកចេញមកដោយស្វ័យប្រវត្តិពេលឈប់ Scroll */
 .memory-auto-card {
     position: relative;
     width: 118px;
@@ -95,7 +94,7 @@
     display: block;
 }
 
-/* ================= អក្សរធំនៅកណ្ដាល (CLEAN GALLERY TYPOGRAPHY) ================= */
+/* ================= អក្សរធំនៅកណ្ដាល ================= */
 .memory-center-editorial {
     position: absolute;
     left: 50%;
@@ -130,7 +129,7 @@
     font-weight: 400;
 }
 
-/* ================= ស្រទាប់រូបភាព ១០ សន្លឹកជុំវិញគែមអេក្រង់ (ZERO OVERLAP) ================= */
+/* ================= ស្រទាប់រូបភាព ២០ សន្លឹក (២ ជុំ × ១០ សន្លឹក) ================= */
 .memory-stage-layer {
     position: absolute;
     inset: 0;
@@ -200,12 +199,12 @@
     transform: translate3d(0, 0, 0);
 }
 
-/* របារប្រាប់វឌ្ឍនភាពតូចនៅបាតខាងក្រោម */
+/* របារប្រាប់វឌ្ឍនភាពនៅបាតខាងក្រោម */
 .memory-hud-footer {
     position: absolute;
     left: clamp(20px, 4vw, 48px);
     right: clamp(20px, 4vw, 48px);
-    bottom: 20px;
+    bottom: 18px;
     z-index: 7;
     display: flex;
     align-items: center;
@@ -215,7 +214,7 @@
     font-size: 0.62rem;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: rgba(17, 17, 17, 0.48);
+    color: rgba(17, 17, 17, 0.5);
     pointer-events: none;
 }
 
