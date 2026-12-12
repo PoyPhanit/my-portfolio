@@ -6,11 +6,15 @@ import { CommandPaletteAndKineticFX } from './command-palette';
 import { HeroLanternAndVisualsFX } from './hero-fx';
 import { SocialWaveMarquee } from './social-wave';
 import { MemoryTunnelGallery } from './memory-tunnel';
+import { WriteSomethingGoodSection } from './write-good';
+import { TechStackMarquee } from './tech-marquee';
 
 function bootstrapPortfolioFX(): void {
     new HeroLanternAndVisualsFX();
     new SocialWaveMarquee();
     new MemoryTunnelGallery();
+    new WriteSomethingGoodSection();
+    new TechStackMarquee();
 
     new WebGLHalftonePortrait({
         containerId: 'ts-webgl-stage'

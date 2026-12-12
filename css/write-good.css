@@ -1,0 +1,349 @@
+/* ================= LET'S WRITE SOMETHING GOOD (PRE-CONTACT INTERLUDE) ================= */
+.wg-interlude-section {
+    position: relative;
+    width: 100%;
+    height: 220vh;
+    margin-top: -1px;
+    margin-bottom: -1px;
+    background-color: #0a0a0a;
+    color: #f5f1ec;
+    border: none;
+    outline: none;
+    z-index: 5;
+}
+
+.wg-interlude-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(48px, 6vh, 84px) clamp(20px, 3vw, 48px);
+    overflow: hidden;
+    border: none;
+    outline: none;
+}
+
+/* ពន្លឺក្រហមស្រាលៗនៅផ្ទៃខាងក្រោយ ភ្លឺឡើងយឺតៗពេលអក្សរ good. លោតចេញ */
+.wg-ambient-glow {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: min(920px, 86vw);
+    height: min(460px, 52vh);
+    transform: translate3d(-50%, -50%, 0) scale(0.76);
+    background: radial-gradient(
+        ellipse at center,
+        rgba(230, 57, 38, 0.16) 0%,
+        rgba(230, 57, 38, 0.04) 50%,
+        transparent 75%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition:
+        opacity 1.05s ease,
+        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wg-interlude-section.is-good-popped .wg-ambient-glow {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+}
+
+/* ជួរពាក្យជំនាញរចនាតម្រៀបឆ្លាស់នៅផ្នែកខាងឆ្វេង */
+.wg-craft-rail {
+    position: absolute;
+    left: clamp(18px, 2.6vw, 40px);
+    top: 52%;
+    transform: translate3d(0, -50%, 0);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 4;
+    user-select: none;
+}
+
+.wg-craft-word {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: rgba(245, 241, 236, 0.62);
+    padding-left: var(--indent, 0px);
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+    transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms),
+        color 0.22s ease;
+    will-change: transform, opacity;
+}
+
+.wg-interlude-section.is-entered .wg-craft-word {
+    opacity: 1;
+    transform: translate3d(var(--drift-x, 0px), 0, 0);
+}
+
+.wg-craft-word:hover {
+    color: var(--accent-red, #e63926);
+}
+
+/* ផ្ទៃកណ្ដាលផ្ទុកចំណងជើងធំ */
+.wg-center-stage {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 96vw;
+}
+
+.wg-top-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: rgba(245, 241, 236, 0.66);
+    margin-bottom: clamp(18px, 2.8vh, 30px);
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+        opacity 0.9s ease,
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wg-interlude-section.is-entered .wg-top-kicker {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.wg-kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-red, #e63926);
+    box-shadow: 0 0 10px rgba(230, 57, 38, 0.85);
+}
+
+/* ចំណងជើង ២ ជួរធំពេញអេក្រង់ */
+.wg-headline {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Anton', 'Oswald', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(4.5rem, 14.2vw, 14.8rem);
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #f5f1ec;
+    user-select: none;
+}
+
+.wg-line-mask {
+    display: block;
+    overflow: hidden;
+    padding: 0.025em 0.05em;
+}
+
+.wg-line-inner {
+    display: inline-block;
+    transform: translate3d(0, 114%, 0);
+    opacity: 0;
+    transition:
+        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--line-delay, 0ms),
+        opacity 0.85s ease var(--line-delay, 0ms);
+    will-change: transform, opacity;
+}
+
+.wg-interlude-section.is-entered .wg-line-inner {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+}
+
+/* ជួរទី ២ ភ្ជាប់ជាមួយអក្សរទ្រេតក្រហម "good." */
+.wg-line-two-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.wg-good-pop {
+    position: absolute;
+    left: 44%;
+    top: 44%;
+    z-index: 8;
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 0.86em;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: none;
+    color: var(--accent-red, #e63926);
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 12px 30px rgba(10, 10, 10, 0.55);
+    opacity: 0;
+    transform: translate3d(-50%, -44%, 0) scale(0.24) rotate(-18deg);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    transition:
+        opacity 0.42s ease,
+        transform 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wg-interlude-section.is-good-popped .wg-good-pop {
+    transition: none;
+    animation: wgGoodElasticPop 1.18s cubic-bezier(0.22, 1.38, 0.36, 1) forwards;
+}
+
+@keyframes wgGoodElasticPop {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, -42%, 0) scale(0.24) rotate(-18deg);
+    }
+    46% {
+        opacity: 1;
+        transform: translate3d(-50%, -52%, 0) scale(1.1) rotate(-2.5deg);
+    }
+    74% {
+        opacity: 1;
+        transform: translate3d(-50%, -49%, 0) scale(0.97) rotate(-7.5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(1) rotate(-6deg);
+    }
+}
+
+.wg-bottom-caption {
+    margin-top: clamp(22px, 3.2vh, 36px);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: rgba(230, 57, 38, 0.88);
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+        opacity 0.9s ease 0.26s,
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.26s;
+}
+
+.wg-interlude-section.is-entered .wg-bottom-caption {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* ត្រាវិលជុំនៅជ្រុងខាងស្តាំលើ (OPEN FOR COMMISSIONS • WINTER 2026) */
+.wg-stamp-btn {
+    position: absolute;
+    right: clamp(20px, 3vw, 48px);
+    top: 22%;
+    width: 148px;
+    height: 148px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.75);
+    transition:
+        opacity 0.95s ease 0.24s,
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.24s;
+}
+
+.wg-interlude-section.is-entered .wg-stamp-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.wg-stamp-ring {
+    width: 100%;
+    height: 100%;
+    animation: wgStampSpin 18s linear infinite;
+    will-change: transform;
+}
+
+.wg-stamp-btn:hover .wg-stamp-ring {
+    animation-duration: 7s;
+}
+
+.wg-stamp-ring text {
+    fill: rgba(245, 241, 236, 0.86);
+    font-family: 'Space Mono', monospace;
+    font-size: 8.8px;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+    text-transform: uppercase;
+}
+
+.wg-stamp-core {
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background-color: var(--accent-red, #e63926);
+    color: #f5f1ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 12px 30px rgba(230, 57, 38, 0.42);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wg-stamp-btn:hover .wg-stamp-core {
+    transform: scale(1.14) rotate(12deg);
+}
+
+@keyframes wgStampSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 1120px) {
+    .wg-craft-rail {
+        display: none;
+    }
+
+    .wg-stamp-btn {
+        position: relative;
+        right: auto;
+        top: auto;
+        margin-top: 28px;
+        width: 118px;
+        height: 118px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-stamp-ring {
+        animation: none;
+    }
+
+    .wg-interlude-section.is-good-popped .wg-good-pop {
+        animation: none;
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(1) rotate(-6deg);
+    }
+}

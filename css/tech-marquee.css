@@ -1,0 +1,208 @@
+/* ================= TECH STACK, SUPPORTING TOOLS & ROADMAP MARQUEE ================= */
+.tech-marquee-band {
+    position: relative;
+    width: 100%;
+    margin-top: -2px;
+    margin-bottom: -2px;
+    padding: clamp(36px, 5.5vh, 58px) 0;
+    background-color: #0a0a0a;
+    border: none;
+    outline: none;
+    overflow: hidden;
+    z-index: 6;
+    user-select: none;
+}
+
+/* គែមឆ្វេង-ស្តាំរលាយចូលផ្ទៃខ្មៅ #0a0a0a */
+.tech-marquee-viewport {
+    position: relative;
+    width: min(1240px, 94vw);
+    margin: 0 auto;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000000 14%,
+        #000000 86%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000000 14%,
+        #000000 86%,
+        transparent 100%
+    );
+}
+
+.tech-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+}
+
+.tech-marquee-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(36px, 4.4vw, 60px);
+    padding-right: clamp(36px, 4.4vw, 60px);
+}
+
+/* កម្រិតពន្លឺទី ១៖ LIVE STACK លើវេបសាយនេះផ្ទាល់ */
+.tech-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 4px;
+    background: transparent;
+    border: none;
+    color: rgba(245, 241, 236, 0.58);
+    cursor: pointer;
+    transition:
+        color 0.3s ease,
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* កម្រិតពន្លឺទី ២៖ TOOLS (Python, C#) ភ្លឺជាង NEXT តែស្រទន់ជាង LIVE បន្តិច */
+.tech-lockup.is-tools {
+    color: rgba(245, 241, 236, 0.48);
+}
+
+/* កម្រិតពន្លឺទី ៣៖ NEXT (n8n, ElevenLabs) ស្រាលជាងគេសម្រាប់ផែនការបន្ទាប់ */
+.tech-lockup.is-next {
+    color: rgba(245, 241, 236, 0.34);
+}
+
+.tech-lockup-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        color 0.3s ease,
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.35s ease;
+}
+
+.tech-lockup-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.tech-lockup-name {
+    font-size: 1.05rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.tech-lockup[data-style="bold"] .tech-lockup-name {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.tech-lockup[data-style="caps"] .tech-lockup-name {
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tech-lockup[data-style="mono"] .tech-lockup-name {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.93rem;
+    letter-spacing: 0.04em;
+}
+
+.tech-lockup[data-style="editorial"] .tech-lockup-name {
+    font-weight: 600;
+    font-size: 1.11rem;
+    letter-spacing: -0.015em;
+}
+
+.tech-lockup:hover,
+.tech-lockup.is-selected {
+    color: #f5f1ec;
+    transform: translate3d(0, -1px, 0);
+}
+
+.tech-lockup:not(.is-gemini):hover .tech-lockup-icon,
+.tech-lockup:not(.is-gemini).is-selected .tech-lockup-icon {
+    color: var(--accent-red, #e63926);
+    transform: scale(1.08);
+}
+
+/* ពន្លឺ និងចលនាបង្វិលពិសេសសម្រាប់ផ្កាយ Gemini */
+.tech-lockup.is-gemini:hover .tech-lockup-icon,
+.tech-lockup.is-gemini.is-selected .tech-lockup-icon {
+    color: #93c5fd;
+    transform: rotate(45deg) scale(1.14);
+    filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.72));
+}
+
+/* សញ្ញាខណ្ឌរវាង LIVE, TOOLS និង NEXT */
+.tech-group-divider {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.56rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(230, 57, 38, 0.72);
+    white-space: nowrap;
+}
+
+.tech-group-divider.is-tools {
+    color: rgba(245, 241, 236, 0.58);
+}
+
+.tech-group-divider.is-next {
+    color: rgba(230, 57, 38, 0.52);
+}
+
+.tech-group-divider::before,
+.tech-group-divider::after {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background-color: rgba(245, 241, 236, 0.16);
+}
+
+/* បន្ទាត់កំណត់ត្រាតូចនៅខាងក្រោមរបារ Logo */
+.tech-marquee-credit {
+    margin-top: 14px;
+    padding: 0 20px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: rgba(245, 241, 236, 0.34);
+    min-height: 1.2em;
+    transition: color 0.3s ease;
+}
+
+.tech-marquee-credit.is-active {
+    color: rgba(245, 241, 236, 0.8);
+}
+
+@media (max-width: 768px) {
+    .tech-marquee-viewport {
+        width: 100%;
+    }
+
+    .tech-marquee-group {
+        gap: 30px;
+        padding-right: 30px;
+    }
+
+    .tech-lockup-name {
+        font-size: 0.94rem;
+    }
+}
