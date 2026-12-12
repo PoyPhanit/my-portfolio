@@ -97,18 +97,31 @@
     border-radius: 50%;
     object-fit: cover;
     object-position: 50% 20%;
-    filter: grayscale(100%) contrast(1.2) brightness(0.94);
+    filter: grayscale(0%) contrast(1.04) brightness(1) saturate(1.08);
     display: block;
+    transform: scale(1);
+    animation: enColorBloom 1.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     transition:
-        filter 0.38s ease,
-        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        filter 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, filter;
 }
 
 .en-note-trigger:hover .en-avatar-img {
-    filter: grayscale(100%) contrast(1.28) brightness(1.02);
-    transform: scale(1.05);
+    filter: grayscale(0%) contrast(1.06) brightness(1.04) saturate(1.18);
+    transform: scale(1.08);
 }
 
+@keyframes enColorBloom {
+    0% {
+        filter: grayscale(85%) contrast(1.12) brightness(0.94) saturate(0.35);
+        transform: scale(1.09);
+    }
+    100% {
+        filter: grayscale(0%) contrast(1.04) brightness(1) saturate(1.08);
+        transform: scale(1);
+    }
+}
 .en-avatar-fallback {
     width: 100%;
     height: 100%;
