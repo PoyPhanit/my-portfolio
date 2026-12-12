@@ -2,6 +2,7 @@ import { WebGLHalftonePortrait } from './webgl-portrait';
 import { MagneticCursorAndVelocityFX } from './cursor-fx';
 import { GlassyCaseStudyDrawer } from './case-drawer';
 import { InteractiveContactAndClock } from './contact-brief';
+import { ContactEmailNote } from './email-note';
 import { CommandPaletteAndKineticFX } from './command-palette';
 import { HeroLanternAndVisualsFX } from './hero-fx';
 import { SocialWaveMarquee } from './social-wave';
@@ -22,6 +23,7 @@ function bootstrapPortfolioFX(): void {
 
     const caseDrawer = new GlassyCaseStudyDrawer();
     const contactBrief = new InteractiveContactAndClock();
+    new ContactEmailNote();
 
     new CommandPaletteAndKineticFX({
         caseDrawer,

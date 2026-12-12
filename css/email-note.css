@@ -1,0 +1,198 @@
+/* ================= CONTACT EMAIL PROFILE NOTE (ABOVE EMAIL ROW) ================= */
+.en-note-block {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin-top: clamp(24px, 3.4vh, 36px);
+    margin-bottom: clamp(16px, 2.4vh, 24px);
+    padding-top: clamp(20px, 2.8vh, 28px);
+    flex-shrink: 0;
+    clear: both;
+    z-index: 4;
+}
+
+/* បន្ទាត់ស្តើងខាងលើ រលាយចូលផ្ទៃខ្មៅខាងស្តាំកុំឲ្យកាត់ឆ្លងរូប Halftone */
+.en-note-block::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        rgba(245, 241, 236, 0.16) 0%,
+        rgba(245, 241, 236, 0.08) 68%,
+        transparent 100%
+    );
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.en-note-block.is-visible::before {
+    transform: scaleX(1);
+}
+
+.en-note-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+        opacity 0.7s ease 0.12s,
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+
+.en-note-block.is-visible .en-note-trigger {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* ស៊ុមរង្វង់មូល Profile ទំហំ 56px ជាមួយចំណុចស្ថានភាព */
+.en-avatar-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+.en-avatar-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    padding: 2px;
+    background-color: #0a0a0a;
+    border: 1px solid rgba(245, 241, 236, 0.22);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        border-color 0.32s ease,
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.en-note-trigger:hover .en-avatar-ring {
+    border-color: var(--accent-red, #e63926);
+    transform: scale(1.04);
+}
+
+.en-note-block.is-copied .en-avatar-ring {
+    border-color: rgba(74, 222, 128, 0.72);
+}
+
+.en-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: grayscale(100%) contrast(1.2) brightness(0.94);
+    display: block;
+    transition:
+        filter 0.38s ease,
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.en-note-trigger:hover .en-avatar-img {
+    filter: grayscale(100%) contrast(1.28) brightness(1.02);
+    transform: scale(1.05);
+}
+
+.en-avatar-fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #262626 0%, #101010 100%);
+    color: rgba(245, 241, 236, 0.88);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.en-avatar-img[hidden],
+.en-avatar-fallback[hidden] {
+    display: none;
+}
+
+.en-status-dot {
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent-red, #e63926);
+    border: 2px solid #0a0a0a;
+    transition:
+        background-color 0.28s ease,
+        box-shadow 0.28s ease,
+        transform 0.28s ease;
+}
+
+.en-note-block.is-copied .en-status-dot {
+    background-color: #4ade80;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
+    transform: scale(1.12);
+}
+
+/* អក្សរ ២ ជួរនៅខាងស្តាំរង្វង់ Profile */
+.en-copy-text {
+    margin: 0;
+    max-width: 390px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+    font-weight: 400;
+    line-height: 1.48;
+    letter-spacing: -0.01em;
+    color: rgba(245, 241, 236, 0.62);
+    transition: color 0.28s ease;
+}
+
+.en-copy-text strong {
+    font-weight: 500;
+    color: rgba(245, 241, 236, 0.92);
+}
+
+.en-note-trigger:hover .en-copy-text {
+    color: rgba(245, 241, 236, 0.8);
+}
+
+.en-note-block.is-copied .en-copy-text {
+    color: rgba(245, 241, 236, 0.92);
+}
+
+.en-copy-accent {
+    color: #4ade80;
+    font-weight: 500;
+}
+
+@media (max-width: 640px) {
+    .en-note-trigger {
+        gap: 14px;
+        align-items: flex-start;
+    }
+
+    .en-avatar-wrap {
+        width: 48px;
+        height: 48px;
+    }
+
+    .en-copy-text {
+        font-size: 0.9rem;
+    }
+}
